@@ -2,10 +2,6 @@
 - name: Налаштування локальної робочої станції
   hosts: local
 
-  vars:
-    local_user: "{{ lookup('env', 'USER') }}"
-    local_home: "{{ lookup('env', 'HOME') }}"
-
   tasks:
     - name: Встановити базові утиліти
       become: true
