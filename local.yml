@@ -102,3 +102,73 @@
         msg: "{{ ssh_key.public_key }}"
       when: ssh_key.public_key is defined
 
+    - name: Встановити Nginx
+      become: true
+      ansible.builtin.apt:
+        name: nginx
+        state: present
+
+    - name: Вимкнути сайт за замовчуванням
+      become: true
+      ansible.builtin.file:
+        path: /etc/nginx/sites-enabled/default
+        state: absent
+      notify: Reload nginx
+
+    - name: Створити каталог вебсайту
+      become: true
+      ansible.builtin.file:
+        path: "{{ nginx_dev_root }}"
+        state: directory
+        owner: "{{ local_user }}"
+        mode: "0755"
+
+    - name: Створити конфігурацію вебсайту
+      become: true
+      ansible.builtin.template:
+        src: nginx_dev.conf.j2
+        dest: /etc/nginx/sites-available/dev
+        mode: "0644"
+      notify: Reload nginx
+
+    - name: Активувати конфігурацію вебсайту
+      become: true
+      ansible.builtin.file:
+        src: /etc/nginx/sites-available/dev
+        dest: /etc/nginx/sites-enabled/dev
+        state: link
+      notify: Reload nginx
+
+    - name: Створити HTML-сторінку
+      ansible.builtin.template:
+        src: index.html.j2
+        dest: "{{ nginx_dev_root }}/index.html"
+        mode: "0644"
+
+    - name: Перевірити конфігурацію Nginx
+      become: true
+      ansible.builtin.command: nginx -t
+      changed_when: false
+
+    - name: Запустити службу Nginx
+      become: true
+      ansible.builtin.service:
+        name: nginx
+        state: started
+        enabled: true
+
+    - name: Виконати відкладені обробники
+      ansible.builtin.meta: flush_handlers
+
+    - name: Перевірити доступність вебсайту
+      ansible.builtin.uri:
+        url: "http://127.0.0.1:{{ nginx_dev_port }}"
+        status_code: 200
+
+  handlers:
+    - name: Reload nginx
+      become: true
+      ansible.builtin.service:
+        name: nginx
+        state: reloaded
+
