@@ -24,3 +24,27 @@
     - name: Показати, від чиїх імені працює Ansible
       ansible.builtin.debug:
         msg: "Користувач: {{ local_user }}, домашній каталог: {{ local_home }}"
+
+    - name: Встановити ім'я хоста
+      become: true
+      ansible.builtin.hostname:
+        name: "{{ workstation_hostname }}"
+
+    - name: Оновити файл hosts
+      become: true
+      ansible.builtin.lineinfile:
+        path: /etc/hosts
+        regexp: '^127\.0\.1\.1\s+'
+        line: "127.0.1.1 {{ workstation_hostname }}"
+        state: present
+
+    - name: Встановити часовий пояс
+      become: true
+      community.general.timezone:
+        name: "{{ timezone }}"
+
+    - name: Згенерувати системну локаль
+      become: true
+      community.general.locale_gen:
+        name: "{{ system_locale }}"
+        state: present
