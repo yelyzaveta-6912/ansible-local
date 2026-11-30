@@ -30,7 +30,7 @@
 - community.general;
 - community.crypto;
 - ansible.posix.
-- 
+
 Перелік необхідних колекцій наведено у файлі [requirements.yml](requirements.yml), а інформацію про встановлену версію Ansible та програмне середовище збережено у файлі [ansible-version.txt](report/ansible-version.txt).
 
 <img width="1174" height="301" alt="image" src="https://github.com/user-attachments/assets/7a76c9b5-9ddf-4668-b3e7-e9655378a24a" />
@@ -45,7 +45,7 @@
 - [group_vars/local.yml](group_vars/local.yml) – змінні конфігурації робочої станції;
 - [templates](templates/) – шаблони Jinja2;
 - [report](report/) – результати виконання та перевірки завдань.
-- 
+
 У файлі інвентаризації визначено групу local, до якої належить localhost. Параметр ansible_connection=local забезпечує виконання завдань без використання SSH-підключення.
 
 Результат перевірки інвентаризації наведено у файлі [inventory-graph.txt](report/inventory-graph.txt).
@@ -93,7 +93,7 @@
 - встановлення базових утиліт htop, curl, git та vim;
 - створення каталогу projects у домашньому каталозі користувача;
 - виведення інформації про поточного користувача та його домашній каталог.
-  
+
 Перед реальним виконанням playbook проведено перевірку синтаксису командою:
 ```bash
 ansible-playbook local.yml --syntax-check
