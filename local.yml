@@ -78,7 +78,7 @@
 
     - name: Створити каталог SSH
       ansible.builtin.file:
-        path: "{{ local_home }}/.shh"
+        path: "{{ local_home }}/.ssh"
         state: directory
         mode: "0700"
 
