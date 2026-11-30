@@ -3,18 +3,6 @@
   hosts: local
 
   tasks:
-    - name: Встановити базові утиліти
-      become: true
-      ansible.builtin.apt:
-        name:
-          - htop
-          - curl
-          - git
-          - vim
-        state: present
-        update_cache: true
-        cache_valid_time: 3600
-
     - name: Створити каталог для проєктів
       ansible.builtin.file:
         path: "{{ local_home }}/projects"

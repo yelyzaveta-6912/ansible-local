@@ -1,12 +1,12 @@
---- /home/user/before.txt	2026-11-28 12:16:41.235294897 +0200
-+++ /home/user/after.txt	2026-11-28 19:06:04.594699277 +0200
+--- report/before.txt	2026-11-28 19:12:42.484622714 +0200
++++ report/after.txt	2026-11-28 19:12:42.484911577 +0200
 @@ -1,4 +1,4 @@
 - Static hostname: kali
 + Static hostname: ws-hrebeniuk
         Icon name: computer-vm
           Chassis: vm 💽
-       Machine ID: 61530a5c71d1452598ec8c89571d5356
-@@ -12,12 +12,12 @@
+   Virtualization: oracle
+@@ -10,12 +10,12 @@
  Hardware Version: 1.2
  Firmware Version: VirtualBox
     Firmware Date: Fri 2006-12-01
